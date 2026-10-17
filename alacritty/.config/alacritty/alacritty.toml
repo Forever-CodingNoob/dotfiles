@@ -86,6 +86,13 @@ shape = "Block"
 hide_when_typing = false
 
 
+## KEYBOARD -------------------------------------------------------
+[keyboard]
+bindings = [
+	{ key = "Enter", mods = "Shift", chars = "\n" }
+]
+
+
 ## HINTS ----------------------------------------------------------
 [[hints.enabled]]
 command         = "xdg-open"
