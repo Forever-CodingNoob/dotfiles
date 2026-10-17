@@ -227,6 +227,14 @@ map <C-Down> <C-W>j
 map <C-Up> <C-W>k
 map <C-Left> <C-W>h
 map <C-Right> <C-W>l
+tnoremap <C-j> <C-w>j
+tnoremap <C-k> <C-w>k
+tnoremap <C-h> <C-w>h
+tnoremap <C-l> <C-w>l
+tnoremap <C-Down> <C-w>j
+tnoremap <C-Up> <C-w>k
+tnoremap <C-Left> <C-w>h
+tnoremap <C-Right> <C-w>l
 
 " Close the current buffer
 map <leader>bd :Bclose<cr>:tabclose<cr>gT

@@ -77,8 +77,10 @@ Plug 'preservim/vim-markdown' " markdown highlighting
 Plug 'iamcco/markdown-preview.nvim', { 'do': 'cd app && yarn install' }
 
 "" Others
+Plug 'ojroques/vim-oscyank' " copy to system clipboard via OSC52
 Plug 'rlue/vim-barbaric'
-Plug 'RRethy/vim-hexokinase'
+Plug 'RRethy/vim-hexokinase' " highlight color codes
+Plug 'powerman/vim-plugin-AnsiEsc' " conceal ANSI escape sequences
 Plug 'lambdalisue/vim-fern' " file tree viewer
 Plug 'junegunn/fzf', { 'do': { -> fzf#install() } }
 Plug 'junegunn/fzf.vim'
@@ -364,6 +366,14 @@ let g:Hexokinase_optInPatterns = 'full_hex,rgb,rgba,hsl,hsla'
 "let g:Hexokinase_ftEnabled = ['css', 'html', 'javascript'] 
 "" ==============================================
 
+"" =========AnsiEsc.vim config===================
+" auto enables ansi escaping when opening a file from stdin
+augroup AutoAnsiEsc
+    autocmd!
+    autocmd StdinReadPost * AnsiEsc
+augroup END
+"" ==============================================
+
 
 "" =========vim-cpp-modern config================
 " Disable function highlighting (affects both C and C++ files)
@@ -448,12 +458,34 @@ nnoremap <silent> <C-c><C-y> :call ToggleConcealLevel()<CR>
 " Remap the enter key to ctrl-y in 'insert mode' only when the pop-up menu is visible. Thus still allowing for normal behavior when the pop-up menu is not visible.
 "inoremap <expr> <CR> pumvisible() ? "\<C-y>" : "\<CR>"
 
-" add cut, copy, and paste keybinds
-" commands from https://superuser.com/questions/10588/how-to-make-cut-copy-paste-in-gvim-on-ubuntu-work-with-ctrlx-ctrlc-ctrlv/189198#189198
-vmap <C-c> "+yi
-vmap <C-x> "+c
-vmap <C-v> c<ESC>"+p
-imap <C-v> <C-r><C-o>+
+
+" Cut, Copy, and Paste keybinds
+" 1. though vim-oscyank (OSC52) (works local and over SSH)
+" <C-c> or 'y' to copy to system clipboard, <C-x> or 'd' to cut to system clipboard 
+vmap <C-c> <Plug>OSCYankVisual
+vmap <C-x> <Plug>OSCYankVisualgvd
+augroup VimOSCYankPost
+    autocmd!
+    autocmd TextYankPost *
+        \ if index(['y', 'd'], v:event.operator) >= 0
+        \ | call OSCYankRegister(v:event.regname == '' ? '"' : v:event.regname)
+        \ | endif
+augroup END
+" 2. <C-v> to paste locally (does not work over SSH)
+" ref: https://superuser.com/a/189198
+if has('clipboard_working')
+    vmap <C-v> c<ESC>"+p
+    imap <C-v> <C-r><C-o>+
+endif
+
+
+
+
+" Preview the current Markdown file in a vertical split using leaf
+" use \md to open a live preview. To switch focus back to the Markdown buffer, press Ctrl+w,h.
+nnoremap <Leader>md :vertical botright terminal leaf -w %<CR>
+
+
 
 " go to next/previous line in insert mode and normal mode
 set whichwrap+=<,>,h,l,b,[,]
