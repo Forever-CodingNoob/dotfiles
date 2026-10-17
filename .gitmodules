@@ -7,3 +7,6 @@
 [submodule "shell/.oh-my-zsh/custom/plugins/zsh-autocomplete"]
 	path = shell/.oh-my-zsh/custom/plugins/zsh-autocomplete
 	url = https://github.com/marlonrichert/zsh-autocomplete
+[submodule "shell/.oh-my-zsh/custom/plugins/zasync"]
+	path = shell/.oh-my-zsh/custom/plugins/zasync
+	url = https://github.com/marlonrichert/zasync.git
