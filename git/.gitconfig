@@ -1,0 +1,11 @@
+[user]
+	email = johnnylin6256@gmail.com
+	name = forvkusa
+[init]
+	defaultBranch = main
+[alias]
+    # Shorten standard commands
+    
+    # Custom workflows (multi-flag commands)
+    lg = log --graph --format='%C(auto)%h %d %C(cyan)%an %C(auto)%s'
+    unstage = reset HEAD --
