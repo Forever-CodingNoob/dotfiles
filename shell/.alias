@@ -55,6 +55,9 @@ alias ga='git add'
 alias gc='git commit -m'
 alias gp='git push origin master'
 
+# viewers
+alias view="vim -R -c 'set notermguicolors' -"
+
 # ssh
 alias ssh='TERM=xterm-256color ggh'
 #alias cssh='TERM=xterm-256color ssh' #colored ssh
@@ -81,6 +84,10 @@ alias zcp='zmv -C' zln='zmv -L'
 alias list-packages='pacman -Qi | awk '"'/^Name/{name=\$3} /^Installed Size/{print \$4\$5, name}'"' | sort -h'
 alias list-orphaned-packages='pacman -Qidtq | awk '"'/^Name/{name=\$3} /^Installed Size/{print \$4\$5, name}'"' | sort -h'
 
+
+# alert
+# usage: sleep 10; alert
+alias alert='notify-send --urgency=low -i "$([ $? = 0 ] && echo terminal || echo error)" "$(fc -ln -1|sed -e '"'"'s/^\s[0-9]+\s//;s/[;&|]\s*alert$//'"'"')"'
 
 # some conversion utilities
 alias hackmd2pdf='mdf'
