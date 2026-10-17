@@ -111,6 +111,7 @@ zstyle :omz:plugins:ssh-agent lazy yes
 # zsh-completions + zasync 
 fpath+=${ZSH_CUSTOM:-${ZSH:-~/.oh-my-zsh}/custom}/plugins/zsh-completions/src
 fpath+=${ZSH_CUSTOM:-${ZSH:-~/.oh-my-zsh}/custom}/plugins/zasync
+fpath+=${ZSH_CUSTOM:-${ZSH:-~/.oh-my-zsh}/custom}/plugins/zsh-autocomplete/Completions
 
 
 source $ZSH/oh-my-zsh.sh
@@ -139,8 +140,8 @@ zle -N prefix-history-forward _prefix_history_forward
 bindkey "$terminfo[kcuu1]" prefix-history-backward
 bindkey "$terminfo[kcud1]" prefix-history-forward
 
-_zsh_autosuggest_bind_widgets
 # zsh-autosuggestions
+_zsh_autosuggest_bind_widgets
 unset ZSH_AUTOSUGGEST_USE_ASYNC
 
 
@@ -197,7 +198,7 @@ autoload -U zmv
 alias zcp='zmv -C' zln='zmv -L'
 
 # mise, the ultimate tool manager
-eval "$(mise activate zsh)"
+# eval "$(mise activate zsh)" (no need cuz its already a plugin)
 
 # leaf
 source "$HOME/.local/share/leaf/completions/_leaf"
