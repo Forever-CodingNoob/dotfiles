@@ -128,7 +128,18 @@ bindkey              '^I' menu-select
 bindkey "$terminfo[kcbt]" menu-select
 bindkey -M menuselect              '^I'         menu-complete
 bindkey -M menuselect "$terminfo[kcbt]" reverse-menu-complete
+_prefix_history_backward() {
+  zle .history-beginning-search-backward
+}
+_prefix_history_forward() {
+  zle .history-beginning-search-forward
+}
+zle -N prefix-history-backward _prefix_history_backward
+zle -N prefix-history-forward _prefix_history_forward
+bindkey "$terminfo[kcuu1]" prefix-history-backward
+bindkey "$terminfo[kcud1]" prefix-history-forward
 
+_zsh_autosuggest_bind_widgets
 # zsh-autosuggestions
 unset ZSH_AUTOSUGGEST_USE_ASYNC
 
@@ -187,6 +198,9 @@ alias zcp='zmv -C' zln='zmv -L'
 
 # mise, the ultimate tool manager
 eval "$(mise activate zsh)"
+
+# leaf
+source "$HOME/.local/share/leaf/completions/_leaf"
 
 # thefuck
 #eval $(thefuck --alias)
