@@ -1,11 +1,16 @@
-[user]
-	email = johnnylin6256@gmail.com
-	name = forvkusa
+[include]
+	path = ~/.gitconfig.local
 [init]
 	defaultBranch = main
 [alias]
-    # Shorten standard commands
-    
     # Custom workflows (multi-flag commands)
-    lg = log --graph --format='%C(auto)%h %d %C(cyan)%an %C(auto)%s'
-    unstage = reset HEAD --
+    lg = "!f() { git log --graph --color=always --format=\"%C(auto)%h%d %C(green)%ad %C(cyan)%an %C(auto)%s%C(reset)%x09%p\" --date=format:'%Y-%m-%d %H:%M' \"$@\" | sed -E \"s/\\t$/  <== first commit\\n/; s/\\t[0-9a-f ]+$//\" | eval \"$(git var GIT_PAGER)\"; }; f"
+    unstage = reset HEAD -
+
+    # difft
+    dlg = -c diff.external=difft lg --ext-diff
+    dlog = -c diff.external=difft log --ext-diff
+    dshow = -c diff.external=difft show --ext-diff
+    ddiff = -c diff.external=difft diff
+[core]
+    pager = less -+X -S -FR
