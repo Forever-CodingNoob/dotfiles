@@ -10,3 +10,6 @@
 [submodule "shell/.oh-my-zsh/custom/plugins/zasync"]
 	path = shell/.oh-my-zsh/custom/plugins/zasync
 	url = https://github.com/marlonrichert/zasync.git
+[submodule "leaf/.config/leaf/themes/sonokai"]
+	path = leaf/.config/leaf/themes/sonokai
+	url = git@github.com:Forever-CodingNoob/sonokai-leaf.git
