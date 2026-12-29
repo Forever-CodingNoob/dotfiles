@@ -462,12 +462,14 @@ nnoremap <silent> <C-c><C-y> :call ToggleConcealLevel()<CR>
 " Cut, Copy, and Paste keybinds
 " 1. though vim-oscyank (OSC52) (works local and over SSH)
 " <C-c> or 'y' to copy to system clipboard, <C-x> or 'd' to cut to system clipboard 
-vmap <C-c> <Plug>OSCYankVisual
-vmap <C-x> <Plug>OSCYankVisualgvd
+"vmap <C-c> <Plug>OSCYankVisual
+"vmap <C-x> <Plug>OSCYankVisualgvd
+vnoremap <C-c> y
+vnoremap <C-x> d
 augroup VimOSCYankPost
     autocmd!
     autocmd TextYankPost *
-        \ if index(['y', 'd'], v:event.operator) >= 0
+        \ if index(['y', 'd'], v:event.operator) >= 0 && v:event.regname !=# '*'
         \ | call OSCYankRegister(v:event.regname == '' ? '"' : v:event.regname)
         \ | endif
 augroup END
@@ -539,8 +541,13 @@ noremap <leader>0 :tablast<cr>
 set mouse=a
 set number relativenumber
 
-
-
+" turn on persistent undo
+let s:undodir = expand('~/.vim_runtime/temp_dirs/undodir')
+if !isdirectory(s:undodir)
+    call mkdir(s:undodir, 'p', 0700)
+endif
+let &undodir = s:undodir
+set undofile
 
 "" indent
 " show existing tab with 4 spaces width
