@@ -94,6 +94,19 @@ alias hackmd2pdf='mdf'
 alias hackmd2html='hmd2html'
 alias convert='magick'
 
+
+# openshell + omp utilities
+clipimg() { # this uploads the img in clipboard to openshell sandbox and copies its path to the clipboard for u
+  local -r name="clip-$(date +%Y%m%d-%H%M%S).png"
+  local -r tmp="/tmp/$name"
+  xclip -selection clipboard -t image/png -o > "$tmp" || { echo "no PNG image on the clipboard" >&2; return 1; }
+  # cat over ssh needs no sftp support on the sandbox side
+  ssh openshell-omp.default "mkdir -p ~/clip && cat > ~/clip/$name" < "$tmp" || return 1
+  rm -f "$tmp"
+  echo -n "/sandbox/clip/$name" | xclip -selection clipboard
+  echo "/sandbox/clip/$name"
+}
+
 # others
 alias tree='tree -pugh -L 3'
 alias df='df -hT'
